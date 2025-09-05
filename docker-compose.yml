@@ -20,7 +20,7 @@ services:
         volumes:
             - '.:/var/www/html'
         networks:
-            - sail
+            - sail-lunar
         depends_on:
             - mysql
     mysql:
@@ -36,10 +36,10 @@ services:
             MYSQL_ALLOW_EMPTY_PASSWORD: 1
             MYSQL_EXTRA_OPTIONS: '${MYSQL_EXTRA_OPTIONS}'
         volumes:
-            - 'sail-mysql:/var/lib/mysql'
+            - 'sail-lunar-mysql:/var/lib/mysql'
             - './vendor/laravel/sail/database/mysql/create-testing-database.sh:/docker-entrypoint-initdb.d/10-create-testing-database.sh'
         networks:
-            - sail
+            - sail-lunar
         healthcheck:
             test:
                 - CMD
@@ -51,18 +51,18 @@ services:
     meilisearch:
         image: getmeili/meilisearch:v1.16
         ports:
-            - 7700:7700
+            - '7700:7700'
         volumes:
-            - meili-data:/meili_data
+            - meili-lunar-data:/meili_data
         environment:
             MEILI_MASTER_KEY: '${MEILISEARCH_KEY}'
         networks:
-            - sail
+            - sail-lunar
 networks:
-    sail:
+    sail-lunar:
         driver: bridge
 volumes:
-    sail-mysql:
+    sail-lunar-mysql:
         driver: local
-    meili-data:
+    meili-lunar-data:
         driver: local
