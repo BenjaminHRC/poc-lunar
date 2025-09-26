@@ -3,6 +3,9 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\BelongsTo;
+use Lomkit\Rest\Relations\BelongsToMany;
+use Lomkit\Rest\Relations\HasMany;
 use Lunar\Models\Collection;
 
 class CollectionResource extends Resource
@@ -42,12 +45,8 @@ class CollectionResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'group',
-            'products',
-            'children',
-            'parent',
-            'ancestors',
-            'descendants'
+            BelongsTo::make('group'),
+            BelongsToMany::make('products')
         ];
     }
 

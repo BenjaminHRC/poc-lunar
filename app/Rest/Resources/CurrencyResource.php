@@ -3,6 +3,7 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\HasMany;
 use Lunar\Models\Currency;
 
 class CurrencyResource extends Resource
@@ -43,9 +44,7 @@ class CurrencyResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'prices',
-            'carts',
-            'orders'
+            HasMany::make('prices')
         ];
     }
 

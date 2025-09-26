@@ -3,6 +3,7 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\MorphTo;
 use Lunar\Models\Tag;
 
 class TagResource extends Resource
@@ -37,7 +38,7 @@ class TagResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'taggables'
+            MorphTo::make('taggable')
         ];
     }
 

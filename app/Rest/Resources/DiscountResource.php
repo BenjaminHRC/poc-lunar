@@ -3,6 +3,8 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\BelongsToMany;
+use Lomkit\Rest\Relations\MorphToMany;
 use Lunar\Models\Discount;
 
 class DiscountResource extends Resource
@@ -47,14 +49,11 @@ class DiscountResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'users',
-            'discountables',
-            'purchasables',
-            'products',
-            'collections',
-            'brands',
-            'customerGroups',
-            'channels'
+            BelongsToMany::make('users'),
+            BelongsToMany::make('products'),
+            BelongsToMany::make('collections'),
+            BelongsToMany::make('customerGroups'),
+            MorphToMany::make('channels')
         ];
     }
 

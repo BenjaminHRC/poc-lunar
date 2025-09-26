@@ -3,6 +3,8 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\BelongsTo;
+use Lomkit\Rest\Relations\MorphTo;
 use Lunar\Models\OrderLine;
 
 class OrderLineResource extends Resource
@@ -53,10 +55,8 @@ class OrderLineResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'order',
-            'purchasable',
-            'product',
-            'variant'
+            BelongsTo::make('order'),
+            MorphTo::make('purchasable')
         ];
     }
 

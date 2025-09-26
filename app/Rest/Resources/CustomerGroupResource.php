@@ -3,6 +3,7 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\BelongsToMany;
 use Lunar\Models\CustomerGroup;
 
 class CustomerGroupResource extends Resource
@@ -40,13 +41,9 @@ class CustomerGroupResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'customers',
-            'products',
-            'collections',
-            'brands',
-            'discounts',
-            'channels',
-            'mappedAttributes'
+            BelongsToMany::make('customers'),
+            BelongsToMany::make('products'),
+            BelongsToMany::make('collections')
         ];
     }
 

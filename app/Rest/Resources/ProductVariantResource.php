@@ -3,6 +3,9 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\BelongsTo;
+use Lomkit\Rest\Relations\BelongsToMany;
+use Lomkit\Rest\Relations\HasMany;
 use Lunar\Models\ProductVariant;
 
 class ProductVariantResource extends Resource
@@ -62,13 +65,9 @@ class ProductVariantResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'product',
-            'taxClass',
-            'values',
-            'prices',
-            'images',
-            'cartLines',
-            'orderLines'
+            BelongsTo::make('product'),
+            BelongsTo::make('taxClass'),
+            BelongsToMany::make('values')
         ];
     }
 

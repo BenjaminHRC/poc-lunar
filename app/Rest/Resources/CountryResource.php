@@ -3,6 +3,7 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\HasMany;
 use Lunar\Models\Country;
 
 class CountryResource extends Resource
@@ -45,8 +46,8 @@ class CountryResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'states',
-            'addresses'
+            HasMany::make('states'),
+            HasMany::make('addresses')
         ];
     }
 

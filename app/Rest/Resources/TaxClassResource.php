@@ -3,6 +3,7 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\HasMany;
 use Lunar\Models\TaxClass;
 
 class TaxClassResource extends Resource
@@ -38,8 +39,8 @@ class TaxClassResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'productVariants',
-            'taxRates'
+            HasMany::make('productVariants'),
+            HasMany::make('taxRateAmounts')
         ];
     }
 

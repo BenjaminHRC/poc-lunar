@@ -3,6 +3,8 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\BelongsTo;
+use Lomkit\Rest\Relations\MorphTo;
 use Lunar\Models\Price;
 
 class PriceResource extends Resource
@@ -43,9 +45,9 @@ class PriceResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'customerGroup',
-            'currency',
-            'priceable'
+            BelongsTo::make('customerGroup'),
+            BelongsTo::make('currency'),
+            MorphTo::make('priceable')
         ];
     }
 

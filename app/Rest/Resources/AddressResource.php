@@ -3,6 +3,7 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\BelongsTo;
 use Lunar\Models\Address;
 
 class AddressResource extends Resource
@@ -56,8 +57,8 @@ class AddressResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'customer',
-            'country'
+            BelongsTo::make('customer'),
+            BelongsTo::make('country')
         ];
     }
 

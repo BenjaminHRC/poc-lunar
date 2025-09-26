@@ -3,6 +3,9 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\BelongsTo;
+use Lomkit\Rest\Relations\HasMany;
+use Lomkit\Rest\Relations\HasOne;
 use Lunar\Models\Cart;
 
 class CartResource extends Resource
@@ -30,10 +33,6 @@ class CartResource extends Resource
             'channel_id',
             'order_id',
             'coupon_code',
-            'completed_at',
-            'created_at',
-            'updated_at',
-            'deleted_at'
         ];
     }
 
@@ -45,16 +44,16 @@ class CartResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'user',
-            'customer',
-            'mergedCart',
-            'currency',
-            'channel',
-            'order',
-            'lines',
-            'addresses',
-            'shippingAddress',
-            'billingAddress'
+            BelongsTo::make('user'),
+            BelongsTo::make('customer'),
+            BelongsTo::make('mergedCart'),
+            BelongsTo::make('currency'),
+            BelongsTo::make('channel'),
+            BelongsTo::make('order'),
+            HasMany::make('lines'),
+            HasMany::make('addresses'),
+            HasOne::make('shippingAddress'),
+            HasOne::make('billingAddress'),
         ];
     }
 

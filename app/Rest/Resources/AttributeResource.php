@@ -3,6 +3,7 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\BelongsTo;
 use Lunar\Models\Attribute;
 
 class AttributeResource extends Resource
@@ -50,8 +51,7 @@ class AttributeResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'group',
-            'attributables'
+            BelongsTo::make('attributeGroup')
         ];
     }
 

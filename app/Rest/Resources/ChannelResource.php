@@ -3,6 +3,7 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\MorphedByMany;
 use Lunar\Models\Channel;
 
 class ChannelResource extends Resource
@@ -41,11 +42,9 @@ class ChannelResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'products',
-            'collections',
-            'brands',
-            'discounts',
-            'customerGroups'
+            MorphedByMany::make('products'),
+            MorphedByMany::make('collections'),
+            MorphedByMany::make('discounts')
         ];
     }
 

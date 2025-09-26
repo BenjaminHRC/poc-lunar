@@ -3,6 +3,9 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\BelongsTo;
+use Lomkit\Rest\Relations\HasMany;
+use Lomkit\Rest\Relations\HasOne;
 use Lunar\Models\Order;
 
 class OrderResource extends Resource
@@ -56,23 +59,16 @@ class OrderResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'channel',
-            'cart',
-            'lines',
-            'physicalLines',
-            'digitalLines',
-            'shippingLines',
-            'productLines',
-            'currency',
-            'addresses',
-            'shippingAddress',
-            'billingAddress',
-            'transactions',
-            'captures',
-            'intents',
-            'refunds',
-            'customer',
-            'user'
+            BelongsTo::make('channel'),
+            BelongsTo::make('cart'),
+            HasMany::make('lines'),
+            BelongsTo::make('currency'),
+            HasMany::make('addresses'),
+            HasOne::make('shippingAddress'),
+            HasOne::make('billingAddress'),
+            HasMany::make('transactions'),
+            BelongsTo::make('customer'),
+            BelongsTo::make('user')
         ];
     }
 

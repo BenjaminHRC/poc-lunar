@@ -3,6 +3,10 @@
 namespace App\Rest\Resources;
 
 use App\Rest\Resources\Resource;
+use Lomkit\Rest\Relations\BelongsTo;
+use Lomkit\Rest\Relations\BelongsToMany;
+use Lomkit\Rest\Relations\HasOneThrough;
+use Lomkit\Rest\Relations\MorphTo;
 use Lunar\Models\CartLine;
 
 class CartLineResource extends Resource
@@ -41,10 +45,10 @@ class CartLineResource extends Resource
     public function relations(\Lomkit\Rest\Http\Requests\RestRequest $request): array
     {
         return [
-            'cart',
-            'purchasable',
-            'product',
-            'variant'
+            BelongsTo::make('cart'),
+            MorphTo::make('purchasable'),
+            HasOneThrough::make('taxClass'),
+            BelongsToMany::make('discounts')
         ];
     }
 
